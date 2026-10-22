@@ -19,7 +19,7 @@ git merge develop/combo/450_silkworm_0629 --no-ff -m "【功能】优化小蚕�
 git merge develop/7.00.31 --no-ff --no-commit -m "【功能】提供无他相机 sdk"
 ```
 
-## pod 发布相关命令
+## Pod 发布相关命令
 
 ### 注册
 
@@ -62,7 +62,7 @@ git push
 pod repo remove Menta
 ```
 
-## 发布 pod 组件到私有仓库源 Menta
+## 发布 Pod 组件到私有仓库源 Menta
 
 ```
 bundle exec fastlane ios PublishMultipleSDKs \
