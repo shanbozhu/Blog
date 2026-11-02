@@ -74,7 +74,8 @@ bundle exec fastlane ios PublishMultipleSDKs \
 ## SDK 仅打包、不上传 GitHub（podspec）、不上传 Aliyun（framework）
 
 ```
-bundle exec fastlane ios PublishMultipleSDKs build_only:true
+bundle exec fastlane ios PublishMultipleSDKs \
+  build_only:true
 ```
 
 ```
@@ -110,7 +111,8 @@ bundle exec fastlane ios PublishSingleSDK \
 ## IPA 仅打包、不上传蒲公英、不发送钉钉群通知
 
 ```
-bundle exec fastlane ios build build_only:true
+bundle exec fastlane ios build \
+  build_only:true
 ```
 
 ## IPA 打包、上传蒲公英、发送钉钉群通知
@@ -118,6 +120,15 @@ bundle exec fastlane ios build build_only:true
 ```
 bundle exec fastlane ios build \
   pgyer_update_description:"<br> 1. 版本号：7.01.00 <br> 2. 修复地理位置经纬度 lat、lon、long 字段的数据类型错误问题，需要传入 NSNumber 类型"
+```
+
+## IPA 仅打包、指定 Bundle ID 和 Provisioning Profile
+
+```
+IPA_BUNDLE_IDENTIFIER=com.menta.insidetest.demo \
+IPA_PROVISIONING_PROFILE="8811aeef-15d9-46a0-a508-bd708603c2a9" \
+bundle exec fastlane ios build \
+  build_only:true
 ```
 
 ## 静态 XCFramework 组件聚合
