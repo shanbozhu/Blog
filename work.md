@@ -141,6 +141,23 @@ bundle exec fastlane ios build \
   --component MentaVlionBaseSDK
 ```
 
+## SDK 前缀替换脚本 - 更新为「前呈」前缀
+
+```
+python3 scripts/replace_component_prefixes.py \
+  --prefix MentaVlionSDK=MedproSOV \
+  --product-name MentaVlionSDK=MedproSO_Vlion_AdSDK \
+  --prefix MentaVlionBaseSDK=MedproSOB \
+  --product-name MentaVlionBaseSDK=MedproSO_VlionBase_AdSDK \
+  --prefix MentaUnifiedSDK=MedproSOU \
+  --product-name MentaUnifiedSDK=MedproSO_VlionUnified_AdSDK \
+  --prefix MentaVlionLiteAdapter=MedproSOA \
+  --product-name MentaVlionLiteAdapter=MedproSO_VlionAdapter_AdSDK \
+  --bundle-name MedproSOBaseResources \
+  --bundle-resource-prefix MedproSO_ \
+  --apply
+```
+
 ## SDK 前缀替换脚本 - 更新为「莱特」前缀
 
 ```
