@@ -27,7 +27,7 @@ git merge develop/7.00.31 --no-ff --no-commit -m "【功能】提供无他相机
 pod trunk register zbflying@qq.com/mentasdk.vip@gmail.com
 ```
 
-### 公共仓库
+### 发布至公共仓库
 
 ```
 # 删除公共仓库源 trunk 上的具体 pod 组件版本
@@ -40,7 +40,7 @@ pod repo list
 pod trunk push #{sdk_name}.podspec --verbose --allow-warnings --skip-import-validation --synchronous
 ```
 
-### 私有仓库
+### 发布至私有仓库
 
 ```
 # 添加本地 pod 源，别名为 Menta
@@ -62,7 +62,7 @@ git push
 pod repo remove Menta
 ```
 
-## 发布 Pod 组件到私有仓库源 Menta
+## 通过 fastlane 发布 Pod 组件到私有仓库源 Menta
 
 ```
 bundle exec fastlane ios PublishMultipleSDKs \
@@ -70,6 +70,8 @@ bundle exec fastlane ios PublishMultipleSDKs \
   build_only:true \
   use_private_repo:true
 ```
+
+当前所有发布命令默认就是发布至私有仓库的，`use_private_repo` 可省略。如果要发布至公共仓库源，则需要将 `use_private_repo` 设置为 false。
 
 ## SDK 仅打包、不上传 GitHub（podspec）、不上传 Aliyun（framework）
 
