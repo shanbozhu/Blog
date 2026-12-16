@@ -27,6 +27,22 @@ git merge develop/7.00.31 --no-ff --no-commit -m "【功能】提供无他相机
 pod trunk register zbflying@qq.com/mentasdk.vip@gmail.com
 ```
 
+### 打 tag
+
+```
+# 推荐使用带说明的 tag（-a）来记录正式发布版本。下面以 7.06.01 为例，请替换为实际版本号。
+
+# 1. 创建本地 tag
+git tag -a 7.06.01 -m "Release 7.06.01"
+
+# 2. 推送到远程
+git push origin 7.06.01
+
+# 如果要给某个历史提交打 tag，在创建命令中指定提交编号即可，例如：
+# abc1234 替换为实际提交编号
+git tag -a 7.06.01 abc1234 -m "Release 7.06.01"
+```
+
 ### 发布至公共仓库
 
 ```
