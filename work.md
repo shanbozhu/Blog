@@ -19,6 +19,26 @@ git merge develop/combo/450_silkworm_0629 --no-ff -m "【功能】优化小蚕�
 git merge develop/7.00.31 --no-ff --no-commit -m "【功能】提供无他相机 sdk"
 ```
 
+## Pod 头文件配置
+
+以下针对 **CocoaPods 源码构建 Framework** 的场景：
+
+| 配置 | Framework 中的默认结果 |
+|---|---|
+| `public_header_files` | 复制到 `Headers`，加入自动生成的公开 umbrella |
+| `private_header_files` | 复制到 `PrivateHeaders`，不加入公开 umbrella |
+| `project_header_files` | 参与源码编译，不复制到 Framework |
+| **只列公开头文件（白名单）**：仅设置 `public_header_files = 'Public/**/*.h'`，不额外设置 private / project 列表 | 匹配的头文件按 **Public** 处理；其余头文件按 **Project** 处理，不复制到 Framework |
+
+白名单配置示例：
+
+```ruby
+s.source_files = 'Sources/**/*.{h,m}'
+s.public_header_files = 'Sources/Public/**/*.h'
+```
+
+> **注意**：公开列表须实际匹配到头文件。未设置公开列表或未匹配到文件时，会默认将 `source_files` 中的头文件视为公开，再排除显式指定为 private / project 的部分。
+
 ## Pod 发布相关命令
 
 ### 注册
