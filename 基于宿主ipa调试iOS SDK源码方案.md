@@ -61,7 +61,9 @@ xcrun dwarfdump --uuid \
   "/你本地的SDK源码路径"
 ```
 
-## 4. 设置断点
+## 4. 断点
+
+### 4.1 设置断点
 
 ```bash
 Objective-C：
@@ -71,6 +73,15 @@ Objective-C：
 Swift：
 (lldb) breakpoint set --name "PBMineSDK.SomeClass.someMethod()"
 ```
+
+### 4.2 删除断点
+
+```bash
+Objective-C：
+(lldb) breakpoint delete 4
+```
+
+4 为断点编号，可通过 `breakpoint list` 查看。
 
 ## 5. 查看断点
 
