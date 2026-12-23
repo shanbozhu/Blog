@@ -98,6 +98,14 @@ breakpoint list
 ## 7. 示例
 
 ```
+能提供个ipa包和对应的dYSM文件吗？
+这个能提供么，我直接调试下
+重签名可以的吧
+dYSM文件也得给下
+方便打debug包的时候开启下生成dYSM文件么，这两都有才能调试
+```
+
+```
 target symbols add "/Users/zhushanbo/Desktop/ipa/1/YiIoT.app.dSYM"
 
 image lookup -v -n "+[MUAdReport trackingURLForEvent:adSource:extra:]"
