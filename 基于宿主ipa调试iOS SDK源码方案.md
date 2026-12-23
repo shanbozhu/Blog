@@ -78,7 +78,7 @@ Swift：
 breakpoint list
 ```
 
-正常状态应类似：locations = 1 resolved = 1 hit count = 0，表示设置的断点是生效的。
+正常状态应类似：`locations = 1, resolved = 1, hit count = 0`，表示设置的断点是生效的。
 
 ## 6. 开始调试
 
@@ -87,27 +87,15 @@ breakpoint list
 ## 7. 示例
 
 ```
-# 0.
-xcrun dwarfdump --uuid /Users/zhushanbo/Desktop/1/dSYMs/Payload/MaxMindSDKDemo.app/MaxMindSDKDemo
+target symbols add "/Users/zhushanbo/Desktop/ipa/1/YiIoT.app.dSYM"
 
-xcrun dwarfdump --uuid /Users/zhushanbo/Desktop/1/dSYMs/MaxMindSDKDemo.app.dSYM/Contents/Resources/DWARF/MaxMindSDKDemo
+image lookup -v -n "+[MUAdReport trackingURLForEvent:adSource:extra:]"
 
-# 1.
-target symbols add "/Users/zhushanbo/Desktop/1/dSYMs/MaxMindSDKDemo.app.dSYM"
+settings set target.source-map "/Users/zhushanbo/Desktop/menta-ios3/Menta-iOS/Classes" "/Users/zhushanbo/Desktop/menta-ios2/Menta-iOS/Classes"
 
-# 2.
-image lookup -v -n "-[WMBUserAgent userAgent]"
+breakpoint set --name "+[MUAdReport trackingURLForEvent:adSource:extra:]"
+breakpoint set --name "-[MentaVL44NativeExpressAdapter loadAdWithParam:]"
+breakpoint set --name "-[MentaVL44InterstitialAdapter interstitialAdDidLoad]"
 
-# 3.
-settings set target.source-map "/Users/zhushanbo/Desktop/menta-ios/Menta-iOS/Classes" "/Users/zhushanbo/Desktop/menta-ios/Menta-iOS/Classes"
-
-(lldb) settings set target.source-map \
-  "/CI上的SDK源码路径" \
-  "/你本地的SDK源码路径"
-
-# 4.
-breakpoint set --name "-[WMUUnifiedSplashAd loadAd]"
-
-# 5.
 breakpoint list
 ```
