@@ -13,14 +13,6 @@
 
 [TOC]
 
-## ipa 下载参考文档
-
-https://github.com/majd/ipatool  
-https://github.com/EEliberto/Pastel-macOS  
-https://juejin.cn/post/7602894102993338378  
-https://github.com/beer-psi/ipatool.ts  
-https://zhuanlan.zhihu.com/p/2050135468772168505
-
 ## 安装 ipa 下载工具
 
 `brew install ipatool`
@@ -64,3 +56,11 @@ ipatool auth revoke
 `com.apple.developer.associated-domains`
 
 `apple-app-site-association`
+
+## ipa 下载参考文档
+
+https://github.com/majd/ipatool  
+https://github.com/EEliberto/Pastel-macOS  
+https://juejin.cn/post/7602894102993338378  
+https://github.com/beer-psi/ipatool.ts  
+https://zhuanlan.zhihu.com/p/2050135468772168505
