@@ -227,3 +227,12 @@ scripts/measure_app_size.sh \
 ```
 stat -f '%z' /Users/zhushanbo/Desktop/11/Menta-iOS_Example.ipa
 ```
+
+## 导出 Demo
+
+```sh
+ruby scripts/export_media_demo.rb --output /tmp/media-demo/Example
+# 当前 SDK 尚未发布时，指定已发布版本：
+ruby scripts/export_media_demo.rb --output /tmp/media-demo/Example --sdk-version YOUR_PUBLISHED_VERSION
+ruby scripts/tests/test_export_media_demo.rb
+```
