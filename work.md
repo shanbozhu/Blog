@@ -252,3 +252,12 @@ python3 scripts/measure_linkmap_size.py \
 ```bash
 python3 scripts/measure_linkmap_size.py
 ```
+
+```bash
+python3 scripts/measure_linkmap_size.py \
+  --target Menta-iOS_Example \
+  --sdk-framework MentaVlionBaseSDK \
+  --sdk-framework MentaUnifiedSDK \
+  --sdk-framework MentaVlionAdapter \
+  --sdk-framework MentaVlionSDK
+```
