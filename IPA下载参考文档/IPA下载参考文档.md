@@ -44,6 +44,17 @@ ipatool auth revoke
 `ipatool search --limit 1 TestFlight`  
 `ipatool download --bundle-identifier com.apple.TestFlight`
 
+## 根据 Bundle ID 查询 App Name
+
+```
+BUNDLE_ID="com.apple.Pages"
+
+curl -sG 'https://itunes.apple.com/lookup' \
+  --data-urlencode "bundleId=$BUNDLE_ID" \
+  --data-urlencode "entity=software" \
+  --data-urlencode "country=cn" |
+  jq -r '.results[0].trackName // "未找到"'
+```
 
 ## 查看 plist 文件中的 schema
 
