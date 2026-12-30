@@ -236,3 +236,19 @@ ruby scripts/export_media_demo.rb --output /tmp/media-demo/Example
 ruby scripts/export_media_demo.rb --output /tmp/media-demo/Example --sdk-version YOUR_PUBLISHED_VERSION
 ruby scripts/tests/test_export_media_demo.rb
 ```
+
+## LinkMap 体积分析脚本
+
+```bash
+python3 scripts/measure_linkmap_size.py \
+  --target Menta-iOS_Example
+```
+
+```bash
+python3 scripts/measure_linkmap_size.py \
+  --linkmap /path/to/Menta-iOS_Example-LinkMap-normal-arm64.txt
+```
+
+```bash
+python3 scripts/measure_linkmap_size.py
+```
